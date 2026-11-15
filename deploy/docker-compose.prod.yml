@@ -105,6 +105,8 @@ services:
       - "443:443/udp" # HTTP/3
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # Other sites on the same server (see sites/README.md); empty by default.
+      - ./sites:/etc/caddy/sites:ro
       # Certificates: kept across restarts, or Let's Encrypt rate limits apply.
       - caddy_data:/data
       - caddy_config:/config

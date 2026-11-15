@@ -18,3 +18,7 @@
 	# to the API, whose rate limits then apply per visitor.
 	reverse_proxy web:3000
 }
+
+# Other sites hosted on the same server (one file per site, kept out of git, see
+# sites/README.md). An empty folder is valid: nothing else is served.
+import /etc/caddy/sites/*.caddy

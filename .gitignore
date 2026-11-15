@@ -28,3 +28,6 @@ node_modules/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Other sites served by the same Caddy (server-specific)
+deploy/sites/*.caddy
