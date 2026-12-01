@@ -79,7 +79,12 @@ services:
       API_KEY: ${DEMO_API_KEY:?set DEMO_API_KEY in .env}
       IMPORTS_ENABLED: ${PUBLIC_IMPORTS_ENABLED:-false}
       PUBLIC_IMPORTS_ENABLED: ${PUBLIC_IMPORTS_ENABLED:-false}
-    networks: [internal, edge]
+    networks:
+      internal:
+      # Other projects' containers join "edge" too (sites/) and may also be called "web":
+      # Caddy uses this alias, unique on the network, and never the bare service name.
+      edge:
+        aliases: [uaw-web]
     healthcheck:
       test:
         - CMD

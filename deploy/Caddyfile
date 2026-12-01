@@ -21,7 +21,8 @@
 	# kept out of git, see sites/README.md). They take precedence over the line below.
 	import /etc/caddy/sites/*.route
 
-	reverse_proxy web:3000
+	# uaw-web, not web: another project on the shared network may have a "web" service.
+	reverse_proxy uaw-web:3000
 }
 
 # Other sites hosted on the same server (one file per site, kept out of git, see
