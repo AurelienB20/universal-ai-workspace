@@ -4,7 +4,8 @@
 {$DOMAIN} {
 	# Streamed answers stay uncompressed: a compressor holds the events back until it
 	# has enough bytes, and the answer would no longer appear as it is written.
-	@compressible not path /api/ask/stream
+	# */stream also covers the apps served under a path (sites/*.route).
+	@compressible not path /api/ask/stream */stream
 	encode @compressible zstd gzip
 
 	header {
@@ -16,6 +17,10 @@
 
 	# Caddy sets X-Forwarded-For to the visitor's address; the web server forwards it
 	# to the API, whose rate limits then apply per visitor.
+	# Other apps served under a path of this domain, e.g. /analyst (one file per app,
+	# kept out of git, see sites/README.md). They take precedence over the line below.
+	import /etc/caddy/sites/*.route
+
 	reverse_proxy web:3000
 }
 

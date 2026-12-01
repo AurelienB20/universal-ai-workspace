@@ -22,6 +22,16 @@ Example, `agentflow.caddy`:
 }
 ```
 
+An app can also be served under a path of this site's domain (no extra domain needed):
+the site block imports every `*.route` file of this folder. Example, `analyst.route`
+(the app itself must be built with the same base path):
+
+```
+handle /analyst* {
+	reverse_proxy eaa-web:3000
+}
+```
+
 After adding or changing a file:
 
 ```bash
